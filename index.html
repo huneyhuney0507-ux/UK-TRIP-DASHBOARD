@@ -2063,7 +2063,6 @@
             const topHeaderHtml = (badgeHtml || dayTagHtml) && linkButtonHtml ? `
                 <div class="flex flex-wrap justify-between items-start gap-1 mb-1.5">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                        ${dayTagHtml}
                         ${badgeHtml}
                     </div>
                     <div class="flex items-center gap-1" onclick="event.stopPropagation()">
@@ -2077,7 +2076,6 @@
             ` : (badgeHtml || dayTagHtml) ? `
                 <div class="flex flex-wrap justify-between items-start gap-1 mb-1.5">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                        ${dayTagHtml}
                         ${badgeHtml}
                     </div>
                 </div>
