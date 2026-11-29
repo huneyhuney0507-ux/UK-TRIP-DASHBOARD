@@ -820,120 +820,87 @@
 
         const DEFAULT_STATE = {
             exchangeRate: 210.82,
-            selectedDate: 'ALL',
-            activeTab: 'budget',
-            formCategory: 'transport',
+            selectedDate: '2026-12-01',
+            activeTab: 'itinerary',
+            formCategory: 'sightseeing',
             dailyBudgets: {
-                "2026-12-01": 63.4,
-                "2026-12-02": 53.7,
-                "2026-12-03": 68.2,
-                "2026-12-04": 65.7,
-                "2026-12-05": 63.7,
-                "2026-12-06": 56.55,
-                "2026-12-07": 55.9,
-                "2026-12-08": 0
+                '2026-12-01': 120,
+                '2026-12-02': 100,
+                '2026-12-03': 100,
+                '2026-12-04': 120,
+                '2026-12-05': 150,
+                '2026-12-06': 100,
+                '2026-12-07': 150
             },
             dailySubBudgets: {
-                "2026-12-01": { "食事": 40, "ショッピング": 0, "交通費": 5.9, "その他": 17.5 },
-                "2026-12-02": { "食事": 35, "ショッピング": 15, "交通費": 3.7, "その他": 0 },
-                "2026-12-03": { "食事": 20, "ショッピング": 35, "交通費": 13.2, "その他": 0 },
-                "2026-12-04": { "食事": 30, "ショッピング": 20, "交通費": 15.7, "その他": 0 },
-                "2026-12-05": { "食事": 40, "ショッピング": 20, "交通費": 3.7, "その他": 0 },
-                "2026-12-06": { "食事": 45, "ショッピング": 0, "交通費": 11.55, "その他": 0 },
-                "2026-12-07": { "食事": 20, "ショッピング": 30, "交通費": 5.9, "その他": 0 },
-                "2026-12-08": { "食事": 0, "ショッピング": 0, "交通費": 0, "その他": 0 }
+                '2026-12-01': { '食事': 50, 'ショッピング': 30, '交通費': 25, 'その他': 15 },
+                '2026-12-02': { '食事': 40, 'ショッピング': 30, '交通費': 20, 'その他': 10 },
+                '2026-12-03': { '食事': 40, 'ショッピング': 30, '交通費': 20, 'その他': 10 },
+                '2026-12-04': { '食事': 50, 'ショッピング': 30, '交通費': 25, 'その他': 15 },
+                '2026-12-05': { '食事': 60, 'ショッピング': 40, '交通費': 30, 'その他': 20 },
+                '2026-12-06': { '食事': 40, 'ショッピング': 30, '交通費': 20, 'その他': 10 },
+                '2026-12-07': { '食事': 60, 'ショッピング': 40, '交通費': 30, 'その他': 20 }
             },
             schedules: {
-                "2026-12-01": [
-                    { "id": "sched_1794824471297", "category": "transport", "time": "15:45", "cost": 5.9, "mode": "Underground", "line": "Piccadilly", "busNo": "", "from": "Heathrow Airport", "to": "Russell Square Station", "duration": "1h", "endTime": "16:45" },
-                    { "id": "sched_1794824598397", "category": "other", "time": "18:00", "cost": 17, "title": "Royal National Hotel チェックイン", "memo": "Add breakfast to our booking!!", "endTime": "18:00", "bgColor": "#dce66f", "dotColor": "#154673", "textColor": "#263e0f" },
-                    { "id": "sched_1794827456936", "category": "transport", "time": "10:05", "cost": 0, "mode": "Flight", "line": "", "busNo": "", "from": "Haneda", "to": "Heathrow", "duration": "14h40m", "endTime": "15:45", "bgColor": "#cbf0ff", "dotColor": "#154673", "textColor": "#154673", "transferAt": "", "hasPost": false, "postMode": "", "postDetail": "" },
-                    { "id": "sched_1794827495332", "category": "dining", "time": "18:30", "cost": 40, "dineType": "Dinner", "name": "Museum Tavern", "memo": "", "url": "https://maps.app.goo.gl/rdc6vWSQFe83XRqV9?g_st=ic", "endTime": "20:00", "bgColor": "#e07300", "dotColor": "#154673", "textColor": "#ffffff" }
+                '2026-12-01': [
+                    {
+                        id: 's1',
+                        category: 'transport',
+                        time: '14:30',
+                        mode: 'Underground',
+                        line: 'Elizabeth',
+                        from: 'Heathrow Airport',
+                        to: 'Paddington Station',
+                        duration: '30m',
+                        cost: 12.80
+                    },
+                    {
+                        id: 's2',
+                        category: 'other',
+                        time: '15:30',
+                        title: 'ホテル チェックイン & 休憩',
+                        memo: 'パディントン駅近くのホテルに荷物を置いて小休憩',
+                        cost: 0
+                    },
+                    {
+                        id: 's3',
+                        category: 'dining',
+                        time: '18:30',
+                        dineType: 'Pub',
+                        name: 'The Pride of Paddington',
+                        memo: '本場のフィッシュ＆チップスとエールビールで乾杯',
+                        url: 'https://maps.google.com/?q=The+Pride+of+Paddington',
+                        cost: 28.50
+                    }
                 ],
-                "2026-12-02": [
-                    { "id": "sched_1794826626294", "category": "transport", "time": "09:55", "cost": 0, "mode": "Walking", "line": "Piccadilly", "busNo": "", "from": "Royal National Hotel", "to": "St. Pancras Station", "duration": "20m", "endTime": "10:15" },
-                    { "id": "sched_1794828243698", "category": "transport", "time": "10:40", "cost": 0, "mode": "Train", "line": "Piccadilly", "busNo": "", "from": "St. Pancras Station", "to": "Rye", "duration": "1h6m", "endTime": "11:46" },
-                    { "id": "sched_1794828270515", "category": "sightseeing", "time": "11:46", "cost": 35, "spot": "Rye 散策", "action": "Mermaid Street, Ypres Tower", "memo": "", "mapUrl": "", "endTime": "14:30", "bgColor": "#9ba50e", "dotColor": "#154673", "textColor": "#ffffff" },
-                    { "id": "sched_1794836521788", "category": "transport", "time": "14:48", "endTime": "15:54", "cost": 0, "mode": "Train", "line": "Piccadilly", "busNo": "", "from": "Rye", "to": "St. Pancras Station", "duration": "1h6m" },
-                    { "id": "sched_1794836687084", "category": "transport", "time": "15:54", "endTime": "16:27", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "205", "from": "King’s Cross St. Pancras Underground (Stop E)", "to": "Shoreditch High Street Station (Stop B)", "duration": "33m", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794836741337", "category": "dining", "time": "17:00", "endTime": "18:30", "cost": 15, "dineType": "Dinner", "name": "Beigel Bake (Brick Lane)", "memo": "ソルトビーフベーグル", "url": "https://maps.app.goo.gl/X5SwqkSG4WaT3mA5A?g_st=ic", "bgColor": "#ffa78a", "dotColor": "#154673", "textColor": "#863700" },
-                    { "id": "sched_1794849964826", "category": "transport", "time": "18:30", "endTime": "19:10", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "205", "from": "Curtain Road (Stop A)", "transferAt": "", "to": "British Library (Stop B)", "duration": "40m" }
-                ],
-                "2026-12-03": [
-                    { "id": "sched_1794836946009", "category": "transport", "time": "08:30", "endTime": "08:35", "cost": 0, "mode": "Walking", "line": "Piccadilly", "busNo": "", "from": "Royal National Hotel", "to": "Fortitude Bakehouse", "duration": "4m" },
-                    { "id": "sched_1794837064275", "category": "dining", "time": "08:35", "endTime": "08:35", "cost": 10, "dineType": "Breakfast", "name": "Fortitude Bakehouse", "memo": "パンのテイクアウト", "url": "https://maps.app.goo.gl/aaRfE771rU9CkrhB7?g_st=ic", "bgColor": "#fec653", "dotColor": "#154673", "textColor": "#583300" },
-                    { "id": "sched_1794837139182", "category": "transport", "time": "08:35", "endTime": "08:45", "cost": 1.55, "mode": "Underground", "line": "Piccadilly", "busNo": "", "from": "Russell Square", "to": "Piccadilly Circus", "duration": "10m", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794837271517", "category": "sightseeing", "time": "09:00", "endTime": "10:40", "cost": 15, "spot": "Paddington Station, Little Venice 散策", "action": "パディントン像、ショップ、運河", "memo": "", "mapUrl": "https://maps.app.goo.gl/GeH3epKWTb9kWdpB9?g_st=ic", "bgColor": "#012f7b", "dotColor": "#154673", "textColor": "#ffffff" },
-                    { "id": "sched_1794837501381", "category": "transport", "time": "10:40", "endTime": "11:00", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "27", "from": "Westbourne Terrace (Stop R)", "to": "Notting Hill Gate Station (Stop C)", "duration": "19m", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794837564780", "category": "dining", "time": "11:00", "endTime": "12:40", "cost": 10, "dineType": "Cafe", "name": "Cheeky Scone", "memo": "スコーン食べる", "url": "https://maps.app.goo.gl/Ub9NCh8fPbJ1PXB1A?g_st=ic", "bgColor": "#ffd855", "dotColor": "#154673", "textColor": "#b75b41" },
-                    { "id": "sched_1794837667698", "category": "transport", "time": "12:40", "endTime": "13:00", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "94/148", "from": "Notting Hill Gate Stn/ Hillgate St (Stop D)", "to": "Hyde Park Street (Stop D)", "duration": "22m", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794837752389", "category": "transport", "time": "14:25", "endTime": "15:00", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "205", "from": "George Street (Stop T)", "to": "King's Cross St. Pancras Underground (Stop E)", "duration": "33m", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794837805909", "category": "sightseeing", "time": "13:00", "endTime": "14:25", "cost": 0, "spot": "Connaught Village", "action": "ショップ&カフェ散策", "memo": "", "mapUrl": "https://maps.app.goo.gl/wEJ98mqXGze2D8mQ7?g_st=ic", "bgColor": "#ff9376", "dotColor": "#154673", "textColor": "#ffffff" },
-                    { "id": "sched_1794837921748", "category": "transport", "time": "16:40", "endTime": "17:00", "cost": 2.8, "mode": "Underground", "line": "Piccadilly", "busNo": "", "from": "King's Cross St. Pancras", "to": "Hyde Park Corner", "duration": "20m", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794837988224", "category": "sightseeing", "time": "15:00", "endTime": "16:40", "cost": 0, "spot": "King’s Cross Station & St. Pancras Station", "action": "9と3/4番線", "memo": "", "mapUrl": "https://maps.app.goo.gl/B85EZ2ZdnSfJvdGp6?g_st=ic", "bgColor": "#4e0700", "dotColor": "#154673", "textColor": "#ffffff" },
-                    { "id": "sched_1794838070573", "category": "sightseeing", "time": "17:00", "endTime": "19:00", "cost": 20, "spot": "Hyde Park Winter Wonderland", "action": "屋台で20ポンドくらいは使えるよ", "memo": "", "mapUrl": "https://maps.app.goo.gl/jJvDK49vyJmpqQu28?g_st=ic", "bgColor": "#263e0f", "dotColor": "#b51a00", "textColor": "#fffbb9" },
-                    { "id": "sched_1794838147321", "category": "transport", "time": "19:00", "endTime": "19:30", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "14", "from": "Hyde Park Corner", "to": "Russell Square (Stop E)", "duration": "30m", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794843009005", "category": "transport", "time": "08:50", "endTime": "09:00", "cost": 1.55, "mode": "Underground", "line": "Bakerloo", "busNo": "", "from": "Piccadilly Circus", "to": "Paddington", "duration": "10m" }
-                ],
-                "2026-12-04": [
-                    { "id": "sched_1794841246031", "category": "transport", "time": "08:20", "endTime": "09:00", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "91", "from": "Russell Square (Stop J)", "to": "Trafalgar Square / Charing Cross Station (Stop K)", "duration": "36m", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794841310280", "category": "sightseeing", "time": "09:00", "endTime": "09:15", "cost": 0, "spot": "Westminster Bridge, Big Ben", "action": "Photo time~", "memo": "", "mapUrl": "https://maps.app.goo.gl/kFb9yLYU8NwA7dXM7?g_st=ic", "bgColor": "#885a00", "dotColor": "#154673", "textColor": "#fff2d5" },
-                    { "id": "sched_1794841524564", "category": "transport", "time": "09:15", "endTime": "09:45", "cost": 0, "mode": "Walking", "line": "Piccadilly", "busNo": "", "from": "Westminster Bridge", "to": "Buckingham Palace", "duration": "31m" },
-                    { "id": "sched_1794841674343", "category": "transport", "time": "10:25", "endTime": "10:45", "cost": 0, "mode": "Walking", "line": "Piccadilly", "busNo": "", "from": "Buckingham Palace", "to": "Louis Vuitton New Bond Street Store", "duration": "18m" },
-                    { "id": "sched_1794841727786", "category": "sightseeing", "time": "09:45", "endTime": "10:25", "cost": 0, "spot": "Buckingham Palace", "action": "外観見学", "memo": "", "mapUrl": "https://maps.app.goo.gl/nMoMohuQULwvsqSB6?g_st=ic", "bgColor": "#faefd4", "dotColor": "#154673", "textColor": "#563d00" },
-                    { "id": "sched_1794842078923", "category": "sightseeing", "time": "11:45", "endTime": "12:30", "cost": 0, "spot": "K2 Telephone Box, Australian High Commission", "action": "", "memo": "", "mapUrl": "https://maps.app.goo.gl/cdtCqAR6V3xGE8A36?g_st=ic", "bgColor": "#b51a00", "dotColor": "#154673", "textColor": "#ffffff" },
-                    { "id": "sched_1794842237220", "category": "transport", "time": "12:45", "endTime": "13:05", "cost": 3, "mode": "Underground", "line": "Circle", "busNo": "", "from": "Westminster", "to": "Monument", "duration": "21m", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794842580594", "category": "transport", "time": "11:25", "endTime": "11:45", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "12/453", "from": "Conduit Street / Hamleys Toy Store", "to": "Whitehall / Horseguards Avenue (Stop P)", "duration": "21m" },
-                    { "id": "sched_1794843987356", "category": "sightseeing", "time": "13:05", "endTime": "13:45", "cost": 20, "spot": "Leadenhall Market 散策", "action": "", "memo": "", "mapUrl": "", "bgColor": "#38571a", "dotColor": "#154673", "textColor": "#fffbb9" },
-                    { "id": "sched_1794844047925", "category": "dining", "time": "14:15", "endTime": "16:00", "cost": 0, "dineType": "Cafe", "name": "Aqua Shard", "memo": "Peter Pan Afternoon Tea", "url": "", "bgColor": "#154673", "dotColor": "#154673", "textColor": "#fffbb9" },
-                    { "id": "sched_1794844138918", "category": "transport", "time": "13:45", "endTime": "14:05", "cost": 0, "mode": "Walking", "line": "Piccadilly", "busNo": "", "from": "Leadenhall Market", "to": "Aqua Shard", "duration": "17m" },
-                    { "id": "sched_1794849123101", "category": "transport", "time": "16:00", "endTime": "16:15", "cost": 3, "mode": "Underground", "line": "Jubilee", "busNo": "", "from": "London Bridge", "transferAt": "", "to": "Waterloo", "duration": "15m" },
-                    { "id": "sched_1794849204600", "category": "sightseeing", "time": "16:45", "endTime": "17:30", "cost": 0, "spot": "Thames River Cruise", "action": "16:30 London Eye Pier 集合", "memo": "", "mapUrl": "", "bgColor": "#c6deff", "dotColor": "#154673", "textColor": "#154673" },
-                    { "id": "sched_1794849394481", "category": "transport", "time": "17:30", "endTime": "17:53", "cost": 3, "mode": "Underground", "line": "District", "busNo": "", "from": "Waterminster", "transferAt": "", "to": "Monument", "duration": "23m" },
-                    { "id": "sched_1794849463567", "category": "sightseeing", "time": "17:53", "endTime": "18:30", "cost": 0, "spot": "Sky Garden 入れるか見てみる", "action": "入れなかったら周りぶらぶら", "memo": "", "mapUrl": "", "bgColor": "#669d34", "dotColor": "#154673", "textColor": "#ffffff" },
-                    { "id": "sched_1794849592469", "category": "transport", "time": "18:30", "endTime": "18:50", "cost": 0, "mode": "Walking", "line": "", "busNo": "", "from": "Sky Garden", "transferAt": "", "to": "Flat Iron Square", "duration": "17m", "hasPost": false, "postMode": "", "postDetail": "", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794849664541", "category": "dining", "time": "19:00", "endTime": "20:30", "cost": 30, "dineType": "Dinner", "name": "Flat Iron", "memo": "ステーキ", "url": "", "bgColor": "#ff8648", "dotColor": "#154673", "textColor": "#452400" },
-                    { "id": "sched_1794849791482", "category": "transport", "time": "20:30", "endTime": "21:00", "cost": 3, "mode": "Underground", "line": "Northern", "busNo": "", "from": "London Bridge", "transferAt": "", "to": "Euston", "duration": "30m" }
-                ],
-                "2026-12-05": [
-                    { "id": "sched_1794851911856", "category": "transport", "time": "07:45", "endTime": "08:10", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "18", "from": "Euston Square Station (Stop P)", "transferAt": "", "to": "Merylebone Station (Stop P)", "duration": "20m" },
-                    { "id": "sched_1794852003444", "category": "transport", "time": "08:37", "endTime": "09:46", "cost": 0, "mode": "Train", "line": "Piccadilly", "busNo": "", "from": "Merylebone Station", "transferAt": "Princes Risborough Station", "to": "Bicester Village", "duration": "1h10m" },
-                    { "id": "sched_1794852063529", "category": "sightseeing", "time": "09:50", "endTime": "12:05", "cost": 30, "spot": "Bicester Village", "action": "ショッピング、ランチ", "memo": "", "mapUrl": "https://maps.app.goo.gl/HH6uiUirEZYkqYME7?g_st=ic", "bgColor": "#ff8c82", "dotColor": "#154673", "textColor": "#ffffff" },
-                    { "id": "sched_1794852313831", "category": "transport", "time": "12:19", "endTime": "12:35", "cost": 0, "mode": "Train", "line": "", "busNo": "", "from": "Bicester Village Station", "transferAt": "", "to": "Oxford Station", "duration": "16m", "hasPost": false, "postMode": "", "postDetail": "", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794852453551", "category": "sightseeing", "time": "12:35", "endTime": "17:00", "cost": 10, "spot": "Oxford", "action": "Uni of Oxford, Bodleian Library, Christ Church", "memo": "", "mapUrl": "", "bgColor": "#38571a", "dotColor": "#154673", "textColor": "#dfeed4" },
-                    { "id": "sched_1794852621782", "category": "transport", "time": "17:15", "endTime": "18:40", "cost": 0, "mode": "Train", "line": "Piccadilly", "busNo": "", "from": "Oxford Station", "transferAt": "", "to": "Merylebone Station", "duration": "1h23m" },
-                    { "id": "sched_1794852837170", "category": "transport", "time": "18:40", "endTime": "18:55", "cost": 1.85, "mode": "Bus", "line": "", "busNo": "18", "from": "Merylebone Station (Stop N)", "transferAt": "", "to": "Warren Street Station (Stop KA)", "duration": "15m", "hasPost": false, "postMode": "", "postDetail": "", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794852918360", "category": "dining", "time": "19:00", "endTime": "20:30", "cost": 20, "dineType": "Dinner", "name": "Honest Burgers Warren St.", "memo": "ハンバーガー", "url": "https://maps.app.goo.gl/o6t1axi7v2SJXZ2p8?g_st=ic", "bgColor": "#d38301", "dotColor": "#154673", "textColor": "#fffbb9" },
-                    { "id": "sched_1794853006276", "category": "transport", "time": "20:30", "endTime": "20:45", "cost": 0, "mode": "Walking", "line": "Piccadilly", "busNo": "", "from": "Honest Burgers", "transferAt": "", "to": "Royal National Hotel", "duration": "13m" }
-                ],
-                "2026-12-06": [
-                    { "id": "sched_1794853071359", "category": "transport", "time": "09:50", "endTime": "10:00", "cost": 0, "mode": "Walking", "line": "Piccadilly", "busNo": "", "from": "Royal National Hotel", "transferAt": "", "to": "British Museum", "duration": "6m" },
-                    { "id": "sched_1794853105756", "category": "sightseeing", "time": "10:00", "endTime": "12:00", "cost": 0, "spot": "British Museum", "action": "10:00固定", "memo": "", "mapUrl": "https://maps.app.goo.gl/QJfo8NbgMr5uF9879?g_st=ic", "bgColor": "#154673", "dotColor": "#154673", "textColor": "#ffffff" },
-                    { "id": "sched_1794853221467", "category": "transport", "time": "12:25", "endTime": "12:55", "cost": 3, "mode": "Underground", "line": "Piccadilly", "busNo": "", "from": "Russell Square", "transferAt": "", "to": "South Kensington", "duration": "30m", "hasPost": false, "postMode": "", "postDetail": "", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794853296857", "category": "sightseeing", "time": "13:00", "endTime": "15:00", "cost": 0, "spot": "Natural History Museum", "action": "", "memo": "13:00固定", "mapUrl": "https://maps.app.goo.gl/vYjBMFaL6tSsx6Kc8?g_st=ic", "bgColor": "#38571a", "dotColor": "#154673", "textColor": "#ffffff" },
-                    { "id": "sched_1794853415124", "category": "transport", "time": "15:00", "endTime": "15:35", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "360", "from": "South Kensington Museum (Stop L)", "transferAt": "", "to": "Pimlico Station (Stop H)", "duration": "35m" },
-                    { "id": "sched_1794853454604", "category": "sightseeing", "time": "15:35", "endTime": "17:00", "cost": 0, "spot": "Tate Britain", "action": "", "memo": "", "mapUrl": "https://maps.app.goo.gl/4Z9X49cRvKWQG9XKA?g_st=ic", "bgColor": "#ff7666", "dotColor": "#154673", "textColor": "#ffffff" },
-                    { "id": "sched_1794853655892", "category": "transport", "time": "17:00", "endTime": "17:50", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "C10", "from": "Tate Britain (Stop L)", "transferAt": "", "to": "Maltby Street (Stop C)", "duration": "50m" },
-                    { "id": "sched_1794853752059", "category": "sightseeing", "time": "17:50", "endTime": "18:05", "cost": 0, "spot": "Horselydown Stairs", "action": "Tower Bridge 撮影スポット", "memo": "", "mapUrl": "https://maps.app.goo.gl/bFiqcB1WisMFek596?g_st=ic", "bgColor": "#faefd4", "dotColor": "#154673", "textColor": "#563d00" },
-                    { "id": "sched_1794853860681", "category": "transport", "time": "18:05", "endTime": "18:40", "cost": 3, "mode": "Underground", "line": "Jubilee", "busNo": "", "from": "London Bridge", "transferAt": "", "to": "Bond Street", "duration": "36m" },
-                    { "id": "sched_1794853963473", "category": "sightseeing", "time": "18:40", "endTime": "19:40", "cost": 0, "spot": "Regent Street, Fortnum & Mason", "action": "クリスマス・ライトアップ", "memo": "", "mapUrl": "https://maps.app.goo.gl/SkR4eT968XEyAsfg9?g_st=ic", "bgColor": "#b51a00", "dotColor": "#154673", "textColor": "#fefcdd" },
-                    { "id": "sched_1794854180172", "category": "transport", "time": "19:40", "endTime": "20:00", "cost": 1.85, "mode": "Bus", "line": "Piccadilly", "busNo": "390", "from": "Great Titchfield St / Oxford Circus Stn (Stop OJ)", "transferAt": "", "to": "Tottenham Court Road Station", "duration": "20m" },
-                    { "id": "sched_1794854270708", "category": "dining", "time": "20:00", "endTime": "21:30", "cost": 40, "dineType": "Dinner", "name": "Rock & Sole Plaice", "memo": "Fish & Chips 🐟🥔", "url": "https://maps.app.goo.gl/3DDeondFpnHPtZQC8?g_st=ic", "bgColor": "#fee4a8", "dotColor": "#154673", "textColor": "#714700" },
-                    { "id": "sched_1794854334237", "category": "transport", "time": "20:00", "endTime": "21:30", "cost": 0, "mode": "Walking", "line": "Piccadilly", "busNo": "", "from": "Rock & Sole Plaice", "transferAt": "", "to": "Royal National Hotel", "duration": "17m" }
-                ],
-                "2026-12-07": [
-                    { "id": "sched_1794854383801", "category": "transport", "time": "09:30", "endTime": "10:00", "cost": 0, "mode": "Walking", "line": "", "busNo": "", "from": "Royal National Hotel", "transferAt": "", "to": "Fortnum & Mason", "duration": "33m", "hasPost": false, "postMode": "", "postDetail": "", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794854456863", "category": "sightseeing", "time": "10:00", "endTime": "11:00", "cost": 0, "spot": "Fortnum & Mason", "action": "お土産 (10:00からしかやってない)", "memo": "", "mapUrl": "https://maps.app.goo.gl/macRo32mmNaoF2yc7?g_st=ic", "bgColor": "#da6239", "dotColor": "#154673", "textColor": "#ffecd4" },
-                    { "id": "sched_1794854608599", "category": "transport", "time": "11:00", "endTime": "11:10", "cost": 0, "mode": "Walking", "line": "Piccadilly", "busNo": "", "from": "Fortnum & Mason", "transferAt": "", "to": "Louis Vuitton New Bond Street Store", "duration": "7m" },
-                    { "id": "sched_1794854748945", "category": "transport", "time": "11:20", "endTime": "13:00", "cost": 0, "mode": "Walking", "line": "", "busNo": "", "from": "Louis Vuitton", "transferAt": "", "to": "Royal National Hotel", "duration": "32m", "hasPost": false, "postMode": "", "postDetail": "", "bgColor": "#ffffff", "dotColor": "#154673", "textColor": "#323030" },
-                    { "id": "sched_1794854801357", "category": "other", "time": "13:00", "endTime": "13:00", "cost": 0, "title": "Royal National Hotel 荷物ピックアップ", "memo": "ここまでの道中にランチ？", "bgColor": "#dce66f", "dotColor": "#154673", "textColor": "#263e0f" },
-                    { "id": "sched_1794854910722", "category": "transport", "time": "14:00", "endTime": "15:00", "cost": 5.9, "mode": "Underground", "line": "Piccadilly", "busNo": "", "from": "Russell Square", "transferAt": "", "to": "Heathrow Terminals 2&3", "duration": "1h" },
-                    { "id": "sched_1794854974704", "category": "transport", "time": "19:00", "endTime": "17:55", "cost": 0, "mode": "Flight", "line": "", "busNo": "", "from": "Heathrow", "transferAt": "", "to": "Haneda", "duration": "13h55m", "hasPost": false, "postMode": "", "postDetail": "", "bgColor": "#cbf0ff", "dotColor": "#154673", "textColor": "#154673" }
+                '2026-12-02': [
+                    {
+                        id: 's4',
+                        category: 'sightseeing',
+                        time: '10:00',
+                        spot: 'ビッグ・ベン & ウェストミンスター寺院',
+                        action: 'テムズ川沿いの散策と記念撮影',
+                        memo: '11:00からのバッキンガム宮殿衛兵交代式へ徒歩移動',
+                        mapUrl: 'https://maps.google.com/?q=Big+Ben+London',
+                        cost: 0
+                    },
+                    {
+                        id: 's5',
+                        category: 'dining',
+                        time: '14:00',
+                        dineType: 'Cafe',
+                        name: 'Fortnum & Mason',
+                        memo: '事前予約済み・伝統のアフタヌーンティー',
+                        url: 'https://maps.google.com/?q=Fortnum+and+Mason',
+                        cost: 82.00
+                    }
                 ]
             },
             expenses: {
-                "2026-12-01": [],
-                "2026-12-04": []
+                '2026-12-01': [
+                    { id: 'e1', title: 'ヒースロー〜市内 鉄道運賃', category: '交通費', amount: 12.80 },
+                    { id: 'e2', title: 'パブ夕食 (フィッシュ&チップス)', category: '食事', amount: 28.50 }
+                ]
             }
         };
 
@@ -1044,34 +1011,17 @@
         };
 
         window.importDataFromTextarea = function() {
-            const textareaEl = document.getElementById('importJsonArea');
-            const raw = (textareaEl ? textareaEl.value : '').trim();
+            const raw = document.getElementById('importJsonArea').value.trim();
             if (!raw) {
                 window.showToast('復元データを貼り付けてください', 'error');
                 return;
             }
             try {
-                // 全角文字や余計な改行・スマートクォート・制御文字が含まれていても安全にパースできるように正規化
+                // 全角文字や余計な改行・スマートクォートが含まれていても安全にパースできるように正規化
                 const cleanedRaw = raw
                     .replace(/[\u201C\u201D]/g, '"')
-                    .replace(/[\u2018\u2019]/g, "'")
-                    .replace(/[\u0000-\u001F]+/g, ' ')
-                    .trim();
-
-                let parsed = null;
-                try {
-                    parsed = JSON.parse(cleanedRaw);
-                } catch (_) {
-                    // もし前後に余分な文字がある場合は最初の { から最後の } までを抽出して再試行
-                    const firstBrace = cleanedRaw.indexOf('{');
-                    const lastBrace = cleanedRaw.lastIndexOf('}');
-                    if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-                        parsed = JSON.parse(cleanedRaw.slice(firstBrace, lastBrace + 1));
-                    } else {
-                        throw new Error('JSON形式を認識できませんでした');
-                    }
-                }
-
+                    .replace(/[\u2018\u2019]/g, "'");
+                const parsed = JSON.parse(cleanedRaw);
                 if (!parsed || typeof parsed !== 'object') throw new Error('Invalid');
 
                 // 旧バージョンの余分なプロパティ（checklist等）を除外してマージ
@@ -1090,7 +1040,6 @@
                 if (window.appState.activeTab) {
                     window.switchMainTab(window.appState.activeTab);
                 }
-                if (textareaEl) textareaEl.value = '';
                 window.closeBackupModal();
                 window.showToast('データを正常に復元しました！');
             } catch (e) {
