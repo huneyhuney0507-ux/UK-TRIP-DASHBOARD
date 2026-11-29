@@ -369,19 +369,17 @@
     </div>
 
     <!-- Top Header -->
-    <header class="bg-uknavy text-white px-4 py-3.5 shadow-md sticky top-0 z-30">
+    <header class="bg-[#154673] text-white px-4 pt-12 pb-5 shadow-md sticky top-0 z-30">
         <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-xl bg-white/15 flex items-center justify-center text-base shadow-inner">🇬🇧</div>
-                <div>
-                    <h1 class="font-bold text-sm sm:text-base tracking-wide leading-tight">UK Travel Companion</h1>
-                    <p class="text-[10px] text-white/75">2026.12.01 - 12.08 London & UK</p>
-                </div>
+            <div class="min-w-0">
+                <h1 class="font-anton text-base sm:text-xl tracking-wider text-amber-100 leading-tight">UK TRIP DASHBOARD</h1>
+                <p class="text-[10px] text-amber-100/80">2026.12.01 - 12.07 (7 Days in UK)</p>
             </div>
             <div class="flex items-center gap-2">
-                <div class="flex items-center bg-white/10 rounded-xl px-2 py-1 border border-white/15">
-                    <span class="text-[10px] text-white/80 mr-1">£1=¥</span>
-                    <input type="number" id="exchangeRateInput" step="0.01" value="210.82" onchange="updateExchangeRate()" class="w-14 bg-transparent text-white text-xs font-bold text-right focus:outline-none">
+                <div class="flex items-center bg-[#c2352f] rounded-xl px-2.5 py-1 border border-white/25 shadow-inner">
+                    <span class="text-[10px] text-white/90 mr-1 font-semibold">1£=</span>
+                    <input type="number" id="exchangeRateInput" step="0.01" value="210.82" onchange="updateExchangeRate()" class="w-14 bg-black/25 rounded px-1 text-white text-xs font-bold text-right focus:outline-none">
+                    <span class="text-[10px] text-white/90 ml-1">円</span>
                 </div>
                 <button type="button" onclick="openBackupModal()" title="データバックアップ・復元" class="w-8 h-8 rounded-xl bg-white/15 hover:bg-white/25 flex items-center justify-center text-xs transition">
                     <i class="fa-solid fa-database"></i>
@@ -391,7 +389,7 @@
     </header>
 
     <!-- Date Selector Bar -->
-    <div id="dateSelectorBar" class="bg-white/95 backdrop-blur-md border-b border-uksidewalk/70 px-3 py-2.5 sticky top-[58px] z-20 shadow-sm">
+    <div id="dateSelectorBar" class="bg-white/95 backdrop-blur-md border-b border-uksidewalk/70 px-3 py-2.5 sticky top-[116px] z-20 shadow-sm">
         <div class="flex items-center justify-between mb-1.5 px-1">
             <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">選択中の日程</span>
             <span id="currentSelectedDateLabel" class="text-xs font-extrabold text-uknavy">12/01 (Tue)</span>
@@ -609,34 +607,44 @@
 
         <!-- ================= SECTION 2: BUDGET & EXPENSES ================= -->
         <section id="sectionBudget" class="space-y-4 hidden animate-fade-in">
-            <div class="bg-white rounded-3xl p-5 border border-uksidewalk shadow-sm">
-                <div class="flex justify-between items-start mb-4">
-                    <div>
-                        <p id="budgetDateHeading" class="text-xs font-bold text-slate-500">12/01 (Tue) の残りの予算</p>
-                        <div class="flex items-baseline gap-2 mt-1">
-                            <span id="mainRemGbp" class="text-3xl sm:text-4xl font-black tracking-tight text-ukcinder">£0.00</span>
-                            <span id="mainRemJpy" class="text-xs font-bold text-slate-400">(=¥0)</span>
-                        </div>
-                        <p class="text-[11px] text-slate-400 mt-1">
-                            上限予算: <span id="mainTotalGbp" class="font-bold text-ukcinder">£0.00</span> <span id="mainTotalJpy">(=¥0)</span>
-                        </p>
+            <!-- Top Remaining Budget & Category Cards Layout matching Screenshot -->
+            <div class="space-y-3">
+                <div class="bg-white rounded-3xl p-5 border border-uksidewalk/80 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <p id="budgetDateHeading" class="text-xs sm:text-sm font-extrabold text-ukcinder">12/01 (Tue) の残りの予算</p>
+                        <button type="button" onclick="openBackupModal()" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-uknavy text-[11px] font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-cloud-arrow-up text-xs"></i> データ管理
+                        </button>
                     </div>
 
-                    <div class="flex flex-col items-end gap-2">
-                        <button type="button" onclick="promptEditDailyTotalBudget()" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-ukcinder text-[11px] font-bold transition flex items-center gap-1">
-                            <i class="fa-solid fa-pen text-[10px]"></i> 予算設定
-                        </button>
-                        <div class="relative w-16 h-16 flex items-center justify-center">
-                            <svg class="w-16 h-16 -rotate-90" viewBox="0 0 36 36">
-                                <path class="text-slate-100" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                                <path id="mainDonutCircle" class="text-uknavy transition-all duration-500" stroke-dasharray="100, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                    <div class="flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-baseline gap-1.5 flex-wrap">
+                                <span id="mainRemGbp" class="text-3xl sm:text-4xl font-black tracking-tight text-ukcinder">£0.00</span>
+                                <span id="mainRemJpy" class="text-xs font-bold text-slate-400">(=¥0)</span>
+                            </div>
+                            <div class="flex items-center gap-2 mt-2">
+                                <span class="text-xs font-bold text-slate-400">/</span>
+                                <span id="mainTotalGbp" class="text-xs sm:text-sm font-extrabold text-ukcinder">£0.00</span>
+                                <span id="mainTotalJpy" class="text-[11px] font-bold text-slate-400">(=¥0)</span>
+                                <button type="button" onclick="promptEditDailyTotalBudget()" title="1日の目標予算を設定" class="w-7 h-7 rounded-xl border border-red-200 bg-red-50/50 hover:bg-red-100 text-ukgold flex items-center justify-center transition shrink-0">
+                                    <i class="fa-solid fa-pen text-[11px]"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center shrink-0">
+                            <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                                <circle class="text-slate-100" stroke-width="4" stroke="currentColor" fill="none" cx="18" cy="18" r="15.5" />
+                                <circle id="mainDonutCircle" class="text-uknavy transition-all duration-500" stroke-dasharray="100, 100" stroke-dashoffset="0" stroke-width="4" stroke-linecap="round" stroke="currentColor" fill="none" cx="18" cy="18" r="15.5" />
                             </svg>
-                            <span id="mainDonutPercent" class="absolute text-xs font-extrabold text-ukcinder">100%</span>
+                            <span id="mainDonutPercent" class="absolute text-xs sm:text-sm font-black text-ukcinder">100%</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" id="categoryCardsGrid"></div>
+                <!-- 2x2 Category Budget Cards Grid -->
+                <div class="grid grid-cols-2 gap-3" id="categoryCardsGrid"></div>
             </div>
 
             <div class="space-y-4 pt-1">
@@ -769,19 +777,19 @@
     </footer>
 
     <!-- Fixed Bottom Navigation Bar -->
-    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto sm:max-w-6xl bg-uknavy text-white border-t border-white/10 shadow-2xl z-30">
-        <div class="grid grid-cols-3 py-1.5">
-            <button type="button" id="tabItineraryBtn" onclick="switchMainTab('itinerary')" class="flex flex-col items-center justify-center gap-1 text-white font-bold py-1">
-                <i class="fa-solid fa-calendar-days text-base"></i>
-                <span class="text-[10px]">旅程</span>
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto sm:max-w-6xl bg-[#c2352f]/95 backdrop-blur-md text-white border-t border-red-800 shadow-2xl z-30">
+        <div class="grid grid-cols-3 py-3">
+            <button type="button" id="tabItineraryBtn" onclick="switchMainTab('itinerary')" class="flex flex-col items-center justify-center gap-1 text-white font-bold py-1.5">
+                <i class="fa-regular fa-calendar-days text-base"></i>
+                <span class="text-[10px] tracking-wide">SCHEDULE</span>
             </button>
-            <button type="button" id="tabBudgetBtn" onclick="switchMainTab('budget')" class="flex flex-col items-center justify-center gap-1 text-white/70 font-medium py-1">
+            <button type="button" id="tabBudgetBtn" onclick="switchMainTab('budget')" class="flex flex-col items-center justify-center gap-1 text-white/70 font-medium py-1.5">
                 <i class="fa-solid fa-wallet text-base"></i>
-                <span class="text-[10px]">予算・支出</span>
+                <span class="text-[10px] tracking-wide">BUDGET</span>
             </button>
-            <button type="button" id="tabMapBtn" onclick="switchMainTab('map')" class="flex flex-col items-center justify-center gap-1 text-white/70 font-medium py-1">
+            <button type="button" id="tabMapBtn" onclick="switchMainTab('map')" class="flex flex-col items-center justify-center gap-1 text-white/70 font-medium py-1.5">
                 <i class="fa-solid fa-map-location-dot text-base"></i>
-                <span class="text-[10px]">ルートマップ</span>
+                <span class="text-[10px] tracking-wide">MAP & ROUTE</span>
             </button>
         </div>
     </nav>
@@ -1661,9 +1669,39 @@
         window.promptEditDailyTotalBudget = function() {
             const dateId = window.appState.selectedDate === 'ALL' ? TRIP_DATES[0].id : window.appState.selectedDate;
             const dateObj = TRIP_DATES.find(d => d.id === dateId) || TRIP_DATES[0];
-            const currentVal = window.appState.dailyBudgets[dateId] ?? 100;
+            const subBudgets = getEffectiveSubBudgets(dateId, window.appState.selectedDate === 'ALL');
+            const currentSum = Number(Object.values(subBudgets).reduce((a, b) => a + Number(b || 0), 0).toFixed(2));
 
-            document.getElementById('budgetModalDateLabel').textContent = `${dateObj.jp} の予算上限 (£ GBP)`;
+            editingSubBudgetCategory = null;
+            document.getElementById('budgetModalTitle').innerHTML = `<i class="fa-solid fa-coins text-ukgold"></i> 1日の目標予算（4カテゴリー合計）`;
+            document.getElementById('budgetModalDateLabel').textContent = `${dateObj.jp} の4カテゴリー合計予算 (£ GBP)`;
+            document.getElementById('modalInputLabel').textContent = `4カテゴリー合計予算 (£ GBP) ※各カテゴリーに比例配分されます`;
+            const input = document.getElementById('modalBudgetInput');
+            input.value = currentSum;
+            document.getElementById('modalBudgetJpyPreview').textContent = `≈ ${window.formatJpy(currentSum)} JPY`;
+
+            input.oninput = () => {
+                const v = parseFloat(input.value) || 0;
+                document.getElementById('modalBudgetJpyPreview').textContent = `≈ ${window.formatJpy(v)} JPY`;
+            };
+
+            const modal = document.getElementById('budgetModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        let editingSubBudgetCategory = null;
+
+        window.promptEditCategoryBudget = function(category) {
+            const dateId = window.appState.selectedDate === 'ALL' ? TRIP_DATES[0].id : window.appState.selectedDate;
+            const dateObj = TRIP_DATES.find(d => d.id === dateId) || TRIP_DATES[0];
+            const subBudgets = getEffectiveSubBudgets(dateId, window.appState.selectedDate === 'ALL');
+            const currentVal = Number(subBudgets[category] ?? 0);
+
+            editingSubBudgetCategory = category;
+            document.getElementById('budgetModalTitle').innerHTML = `<i class="fa-solid fa-sliders text-ukgold"></i> 「${window.escapeHtml(category)}」の予算を設定`;
+            document.getElementById('budgetModalDateLabel').textContent = `${dateObj.jp} の${category}予算上限 (£ GBP)`;
+            document.getElementById('modalInputLabel').textContent = `${category}の目標予算 (£ GBP)`;
             const input = document.getElementById('modalBudgetInput');
             input.value = currentVal;
             document.getElementById('modalBudgetJpyPreview').textContent = `≈ ${window.formatJpy(currentVal)} JPY`;
@@ -1682,6 +1720,7 @@
             const modal = document.getElementById('budgetModal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
+            editingSubBudgetCategory = null;
         };
 
         window.saveBudgetFromModal = function() {
@@ -1691,12 +1730,96 @@
                 window.showToast('有効な金額を入力してください', 'error');
                 return;
             }
-            window.appState.dailyBudgets[dateId] = val;
-            window.saveState();
-            window.closeBudgetModal();
-            window.renderBudget();
-            window.showToast('目標予算を更新しました');
+
+            if (!window.appState.dailySubBudgets[dateId]) {
+                window.appState.dailySubBudgets[dateId] = { ...getEffectiveSubBudgets(dateId, false) };
+            }
+
+            if (editingSubBudgetCategory) {
+                window.appState.dailySubBudgets[dateId][editingSubBudgetCategory] = val;
+                const updatedSum = Number(Object.values(window.appState.dailySubBudgets[dateId]).reduce((a, b) => a + Number(b || 0), 0).toFixed(2));
+                window.appState.dailyBudgets[dateId] = updatedSum;
+                window.saveState();
+                window.closeBudgetModal();
+                window.renderBudget();
+                window.showToast(`「${editingSubBudgetCategory}」の予算を更新し、1日の合計予算を ${window.formatGbp(updatedSum)} に自動反映しました`);
+            } else {
+                const currentSub = window.appState.dailySubBudgets[dateId];
+                const currentSum = Object.values(currentSub).reduce((a, b) => a + Number(b || 0), 0);
+                const cats = ['食事', 'ショッピング', '交通費', 'その他'];
+
+                if (currentSum > 0) {
+                    let runningSum = 0;
+                    cats.forEach((cat, idx) => {
+                        if (idx === cats.length - 1) {
+                            currentSub[cat] = Number(Math.max(0, val - runningSum).toFixed(2));
+                        } else {
+                            const share = Number(((Number(currentSub[cat] || 0) / currentSum) * val).toFixed(2));
+                            currentSub[cat] = share;
+                            runningSum += share;
+                        }
+                    });
+                } else {
+                    const defaultWeights = { '食事': 0.4, 'ショッピング': 0.3, '交通費': 0.2, 'その他': 0.1 };
+                    let runningSum = 0;
+                    cats.forEach((cat, idx) => {
+                        if (idx === cats.length - 1) {
+                            currentSub[cat] = Number(Math.max(0, val - runningSum).toFixed(2));
+                        } else {
+                            const share = Number((val * defaultWeights[cat]).toFixed(2));
+                            currentSub[cat] = share;
+                            runningSum += share;
+                        }
+                    });
+                }
+
+                const finalSum = Number(Object.values(currentSub).reduce((a, b) => a + Number(b || 0), 0).toFixed(2));
+                window.appState.dailyBudgets[dateId] = finalSum;
+                window.saveState();
+                window.closeBudgetModal();
+                window.renderBudget();
+                window.showToast(`1日の目標予算を4カテゴリー合計 ${window.formatGbp(finalSum)} に更新しました`);
+            }
         };
+
+        function getEffectiveSubBudgets(dateId, isAll) {
+            const categories = ['食事', 'ショッピング', '交通費', 'その他'];
+            if (isAll) {
+                const totals = { '食事': 0, 'ショッピング': 0, '交通費': 0, 'その他': 0 };
+                TRIP_DATES.forEach(d => {
+                    const daySub = window.appState.dailySubBudgets?.[d.id];
+                    if (daySub) {
+                        categories.forEach(cat => {
+                            totals[cat] += Number(daySub[cat] ?? 0);
+                        });
+                    } else {
+                        const dayTotal = Number(window.appState.dailyBudgets?.[d.id] ?? 100);
+                        totals['食事'] += dayTotal * 0.4;
+                        totals['ショッピング'] += dayTotal * 0.3;
+                        totals['交通費'] += dayTotal * 0.2;
+                        totals['その他'] += dayTotal * 0.1;
+                    }
+                });
+                return totals;
+            }
+
+            const savedSub = window.appState.dailySubBudgets?.[dateId];
+            if (savedSub) {
+                return {
+                    '食事': Number(savedSub['食事'] ?? 0),
+                    'ショッピング': Number(savedSub['ショッピング'] ?? 0),
+                    '交通費': Number(savedSub['交通費'] ?? 0),
+                    'その他': Number(savedSub['その他'] ?? 0)
+                };
+            }
+            const dayTotal = Number(window.appState.dailyBudgets?.[dateId] ?? 100);
+            return {
+                '食事': Number((dayTotal * 0.4).toFixed(2)),
+                'ショッピング': Number((dayTotal * 0.3).toFixed(2)),
+                '交通費': Number((dayTotal * 0.2).toFixed(2)),
+                'その他': Number((dayTotal * 0.1).toFixed(2))
+            };
+        }
 
         window.updateExpenseJpyPreview = function() {
             const val = parseFloat(document.getElementById('expAmount').value) || 0;
@@ -2153,12 +2276,15 @@
             const dateId = window.appState.selectedDate;
             const dateObj = TRIP_DATES.find(d => d.id === dateId) || TRIP_DATES[0];
 
+            const subBudgets = getEffectiveSubBudgets(dateId, isAll);
+            const subBudgetSum = Number(Object.values(subBudgets).reduce((sum, v) => sum + Number(v || 0), 0).toFixed(2));
+
             let periodTotalBudget = 0;
             let periodExpenses = [];
 
             if (isAll) {
+                periodTotalBudget = subBudgetSum;
                 TRIP_DATES.forEach((d, idx) => {
-                    periodTotalBudget += Number(window.appState.dailyBudgets[d.id] ?? 100);
                     const dayExps = window.appState.expenses[d.id] || [];
                     dayExps.forEach(exp => {
                         periodExpenses.push({
@@ -2169,7 +2295,9 @@
                     });
                 });
             } else {
-                periodTotalBudget = Number(window.appState.dailyBudgets[dateId] ?? 100);
+                // Keep daily total budget automatically synchronized with the sum of the 4 sub-categories
+                window.appState.dailyBudgets[dateId] = subBudgetSum;
+                periodTotalBudget = subBudgetSum;
                 periodExpenses = (window.appState.expenses[dateId] || []).map(exp => ({
                     ...exp,
                     _dateId: dateId,
@@ -2195,8 +2323,10 @@
             document.getElementById('mainTotalGbp').textContent = window.formatGbp(periodTotalBudget);
             document.getElementById('mainTotalJpy').textContent = `(=${window.formatJpy(periodTotalBudget)})`;
 
+            const circumference = 2 * Math.PI * 15.5;
             const circle = document.getElementById('mainDonutCircle');
-            circle.setAttribute('stroke-dasharray', `${remPercent}, 100`);
+            const dashLen = (remPercent / 100) * circumference;
+            circle.setAttribute('stroke-dasharray', `${dashLen.toFixed(2)} ${circumference.toFixed(2)}`);
             if (remaining < 0) {
                 circle.setAttribute('class', 'text-red-700 transition-all duration-500');
             } else if (remPercent < 25) {
@@ -2205,6 +2335,68 @@
                 circle.setAttribute('class', 'text-uknavy transition-all duration-500');
             }
             document.getElementById('mainDonutPercent').textContent = `${remPercent}%`;
+
+            // Render 2x2 Category Cards showing remaining budget & progress ring
+            const categoryMeta = [
+                { key: '食事', icon: '☕', label: '食事' },
+                { key: 'ショッピング', icon: '🛍️', label: 'ショッピング' },
+                { key: '交通費', icon: '🚌', label: '交通費' },
+                { key: 'その他', icon: '💡', label: 'その他' }
+            ];
+            const catCardsGrid = document.getElementById('categoryCardsGrid');
+
+            if (catCardsGrid) {
+                catCardsGrid.innerHTML = categoryMeta.map(cat => {
+                    const catBudget = Number(subBudgets[cat.key] ?? 0);
+                    const catSpent = periodExpenses
+                        .filter(exp => exp.category === cat.key)
+                        .reduce((sum, exp) => sum + Number(exp.amount || 0), 0);
+                    const catRem = catBudget - catSpent;
+                    const catPct = catBudget > 0
+                        ? Math.max(0, Math.min(100, Math.round((catRem / catBudget) * 100)))
+                        : 0;
+                    const catDashLen = (catPct / 100) * circumference;
+
+                    let ringColorClass = 'text-uknavy';
+                    if (catRem < 0) ringColorClass = 'text-red-700';
+                    else if (catBudget === 0 || catPct === 0) ringColorClass = 'text-slate-200';
+                    else if (catPct < 25) ringColorClass = 'text-ukgold';
+
+                    return `
+                        <div class="bg-white rounded-3xl p-4 border border-uksidewalk/80 shadow-sm flex flex-col justify-between space-y-3">
+                            <div>
+                                <div class="flex items-center gap-1.5 text-xs font-extrabold text-ukcinder mb-1.5">
+                                    <span>${cat.icon}</span>
+                                    <span>${window.escapeHtml(cat.label)}</span>
+                                </div>
+                                <div class="flex items-baseline gap-1 flex-wrap">
+                                    <span class="text-xl sm:text-2xl font-black tracking-tight ${catRem < 0 ? 'text-ukred' : 'text-ukcinder'}">${window.formatGbp(catRem)}</span>
+                                    <span class="text-[10px] font-bold text-slate-400">(=${window.formatJpy(catRem)})</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-center py-1">
+                                <div class="relative w-20 h-20 flex items-center justify-center">
+                                    <svg class="w-full h-full -rotate-90" viewBox="0 0 36 36">
+                                        <circle class="text-slate-100" stroke-width="4" stroke="currentColor" fill="none" cx="18" cy="18" r="15.5" />
+                                        <circle class="${ringColorClass} transition-all duration-500" stroke-dasharray="${catDashLen.toFixed(2)} ${circumference.toFixed(2)}" stroke-dashoffset="0" stroke-width="4" stroke-linecap="round" stroke="currentColor" fill="none" cx="18" cy="18" r="15.5" />
+                                    </svg>
+                                    <span class="absolute text-xs font-black text-ukcinder">${catPct}%</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between gap-1.5 pt-1">
+                                <div class="text-[11px] font-bold text-slate-400 truncate">
+                                    / <span class="text-ukcinder font-extrabold">${window.formatGbp(catBudget)}</span>
+                                </div>
+                                <button type="button" onclick="promptEditCategoryBudget('${cat.key}')" title="${cat.label}の予算を設定" class="w-7 h-7 rounded-xl border border-red-200 bg-red-50/50 hover:bg-red-100 text-ukgold flex items-center justify-center transition shrink-0">
+                                    <i class="fa-solid fa-pen text-[11px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
 
             const dateSelectCont = document.getElementById('expenseDateSelectContainer');
             const dateSelect = document.getElementById('expTargetDate');
